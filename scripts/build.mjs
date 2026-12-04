@@ -29,7 +29,7 @@ const fontAndCssLinks = /<link rel="preconnect" href="https:\/\/fonts\.googleapi
 // an <a class="announce"> with a data-hide-after ISO time; site.js removes it
 // once that time passes. Leave it null when there is nothing to announce.
 const skipLink = '<a class="skip" href="#main">Skip to Content</a>';
-const announcement = null;
+const announcement = "<a class=\"announce\" href=\"/events/spirit-and-life-2026/\" data-hide-after=\"2026-12-18T23:59:00-06:00\">We're pouring at Spirit &amp; Life &rsquo;26, Friday, Dec 18 at 9PM Music Venue Houston. <span>Event details&nbsp;&rarr;</span></a>";
 const oldInlineNavigation = /<script>document\.getElementById\('yr'\)\.textContent=new Date\(\)\.getFullYear\(\);\(function\(\)\{var b=document\.querySelector\('\.nav-toggle'\),h=document\.querySelector\('\.site-header'\);if\(!b\)return;b\.addEventListener\('click',function\(\)\{var o=h\.classList\.toggle\('open'\);b\.setAttribute\('aria-expanded',o\)\}\);\}\)\(\);<\/script>/;
 
 async function htmlFiles(directory) {
