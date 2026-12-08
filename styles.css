@@ -327,3 +327,54 @@ a{color:inherit}
 }
 @media(max-width:380px){.site-footer{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.photo-card img,.gallery img{transition:none}.photo-card:hover img,.gallery figure:hover img{transform:none}html{scroll-behavior:auto}}
+
+/* ---------- Pricing ---------- */
+.price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price-card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px 26px}
+.price-card .eyebrow{color:var(--orange-text);font-weight:700;margin:0 0 .5em}
+.price-card h3{margin:0 0 .35em;font-size:1.5rem;text-transform:uppercase}
+.price-amount{display:flex;align-items:baseline;gap:.4em;margin:0 0 .15em;font:700 2.8rem/1 var(--font-display)}
+.price-amount .price-from{font-size:.95rem;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price-meta{margin:0 0 1.2em;font-size:.95rem;color:var(--muted)}
+.price-card .ticks{margin:0 0 1.6em}
+.price-card .ticks li{border-bottom-color:#e2d8c8}
+.price-card .btn{margin-top:auto;width:100%}
+.price-card.custom{background:var(--ink);border-color:var(--ink);color:#fff}
+.price-card.custom h3,.price-card.custom .price-amount{color:#fff}
+.price-card.custom .eyebrow{color:var(--orange)}
+.price-card.custom .price-meta,.price-card.custom p{color:#ddd3c6}
+.price-card.custom .price-amount{font-size:2rem}
+.table-wrap{overflow-x:auto;max-width:1100px;margin:0 0 1.4em}
+.price-table{width:100%;border-collapse:collapse;font-size:1rem;text-align:left}
+.price-table caption{text-align:left;font-weight:700;margin-bottom:.8em}
+.price-table th,.price-table td{padding:.85em 1.1em;border-bottom:1px solid #d9cfbf;vertical-align:top}
+.price-table thead th{border-bottom:2px solid var(--ink);font-size:.95rem;text-transform:uppercase;letter-spacing:.04em}
+.price-table tbody th{font-weight:700;white-space:nowrap}
+.price-table td.amount{font-weight:700;white-space:nowrap}
+.dark .price-table th,.dark .price-table td{border-bottom-color:var(--line)}
+.dark .price-table thead th{border-bottom-color:#fff}
+.price-note{max-width:860px;font-size:.95rem;color:var(--muted)}
+.dark .price-note{color:#cbbfb2}
+@media(max-width:1000px){.price-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .price-cards{grid-template-columns:1fr}
+  .price-card{padding:24px 22px}
+  .price-amount{font-size:2.4rem}
+  .price-table{font-size:.95rem}
+  .price-table th,.price-table td{padding:.7em .8em}
+}
+/* Below 700px a 5-column table can only scroll sideways, which hides columns
+   and gives no affordance that they are there. Stack each row instead. */
+@media(max-width:700px){
+  .table-wrap{overflow-x:visible}
+  .price-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .price-table,.price-table tbody,.price-table tr,.price-table th,.price-table td{display:block;width:auto}
+  .price-table tr{padding:1.1em 0;border-bottom:2px solid var(--ink)}
+  .price-table tr:first-child{padding-top:0}
+  .price-table tbody th{padding:0 0 .5em;border:0;font-size:1.15rem;white-space:normal}
+  .price-table td{padding:.25em 0;border:0}
+  .price-table td::before{content:attr(data-label) ": ";font-weight:700;color:var(--muted)}
+  .price-table td.amount{font-size:1.15rem}
+  .dark .price-table tr{border-bottom-color:var(--line)}
+  .dark .price-table td::before{color:#cbbfb2}
+}
