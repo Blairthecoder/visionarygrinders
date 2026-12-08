@@ -36,7 +36,7 @@
 <header class="site-header">
   <a class="brand" href="/" aria-label="Visionary Grinders Home"><span class="wordmark" aria-hidden="true"><span>Visionary</span><span>Grinders</span></span><span class="sr">Visionary Grinders</span></a>
   <nav id="site-nav" aria-label="Main"><a href="/menu/">Menu</a><a href="/events/">Events</a><a href="/service-areas/">Service Areas</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/merch/">Merch</a><a href="/faq/">FAQ</a></nav>
-  <div class="hdr-actions"><a class="btn btn-sm" href="/book/">Book Us</a><button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>
+  <div class="hdr-actions"><a class="btn btn-sm" href="/book/" aria-current="page">Book Us</a><button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div>
 </header>
 <main id="main">
 <section class="page-hero" style="--hero:url(/images/vg-cup.jpg);--pos:50% 58%"><div class="page-hero-in"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Book</span></nav><h1>Book a Houston Coffee Pop-Up</h1><p class="lead">Tell us about your event. Share a few details and we'll follow up to talk through your event and what we can serve.</p></div></section>
@@ -52,15 +52,15 @@
       <label>Preferred Contact Method
         <select name="contact-method"><option>Email</option><option>Phone call</option><option>Text</option></select>
       </label>
-      <label>Event Date <span class="req" aria-hidden="true">*</span><input type="date" name="event-date" required></label>
-      <label>Estimated Guest Count <span class="req" aria-hidden="true">*</span><input type="number" name="guest-count" min="1" inputmode="numeric" required></label>
-      <label>Event Start Time <span class="req" aria-hidden="true">*</span><input type="time" name="event-start-time" required></label>
+      <label>Event Date <span class="req" aria-hidden="true">*</span><input type="date" name="event-date" required aria-describedby="hint-date"><span class="field-hint" id="hint-date">Not locked in yet? Give us your best guess.</span></label>
+      <label>Estimated Guest Count <span class="req" aria-hidden="true">*</span><input type="number" name="guest-count" min="1" inputmode="numeric" required aria-describedby="hint-guests"><span class="field-hint" id="hint-guests">A rough number is fine.</span></label>
+      <label>Event Start Time <span class="req" aria-hidden="true">*</span><input type="time" name="event-start-time" required aria-describedby="hint-time"><span class="field-hint" id="hint-time">When you want the coffee bar pouring.</span></label>
       <label>Desired Service Duration <span class="req" aria-hidden="true">*</span>
         <select name="service-duration" required>
           <option value="">Select one</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>5+ hours</option><option>Not sure yet</option>
         </select>
       </label>
-      <label class="wide">Event Location (Venue or City) <span class="req" aria-hidden="true">*</span><input type="text" name="location" required></label>
+      <label class="wide">Event Location (Venue or City) <span class="req" aria-hidden="true">*</span><input type="text" name="location" required autocomplete="address-level2" aria-describedby="hint-location"><span class="field-hint" id="hint-location">Venue name, or just the city if the venue is not booked.</span></label>
       <label class="wide">Event Type <span class="req" aria-hidden="true">*</span>
         <select name="event-type" id="event-type" required>
           <option value="">Select one</option><option>Private celebration</option><option>Workplace event</option><option>Community gathering</option><option>Brand collaboration</option><option>Other</option>
@@ -70,8 +70,8 @@
       <label class="wide opt-in"><input type="checkbox" name="email-updates" value="yes"> Send me Visionary Grinders updates</label>
     </div>
     <div class="recaptcha" data-netlify-recaptcha="true"></div>
-    <button class="btn" type="submit">Send Inquiry</button>
     <p class="form-assure"><strong>Expect a reply within 1 business day.</strong> We use your details only to respond to your inquiry and never sell or share them.</p>
+    <button class="btn" type="submit">Send Inquiry</button>
   </form>
 </section>
 <section class="section"><div class="section-head"><h2>What Happens Next</h2></div><ol class="ticks" style="list-style:none"><li><b>1. You send the details.</b> Date, guest count, location, event type and what you have in mind.</li><li><b>2. We follow up.</b> We talk through your event, the setup and what we can serve.</li><li><b>3. We confirm.</b> Once the plan fits, we lock in your date.</li></ol></section>
