@@ -14,7 +14,10 @@ Book: [Request a coffee pop-up quote](https://visionarygrinderscoffee.com/book/)
 - Industries: corporate and office, real estate, healthcare, schools and universities, churches, property management, hotels and conferences, retail and grand openings, nonprofits
 - Email: hello@visionarygrinderscoffee.com
 - How to book: inquiry form at /book/ (date, guest count, location, event type)
-- Pricing: quoted per event after inquiry; see /blog/coffee-pop-up-cost-houston/ for what affects cost
+- Pricing: packages start at $495. Signature Coffee Pop-Up from $495 (up to 50 handcrafted beverages, 2 hours, 1 barista); Social Coffee Pop-Up from $745 (up to 75 beverages, 2 hours, 1 barista); Celebration Coffee Pop-Up from $1,195 (up to 125 beverages, 3 hours, 2 baristas); Custom Coffee Experience quoted per event. All figures are starting prices; the final quote varies with location, travel, setup, customization and staffing. Full packages and add-on pricing at /pricing/
+- Beverage allowance: each package includes a set number of handcrafted beverages. Extended service time does not automatically increase the beverage allowance. Additional beverages are sold in sets of 25 for $250
+- Staffing: 1 barista for Signature and Social, 2 for Celebration. Additional staffing may be recommended based on guest count, service volume, menu and timeline
+- Add-ons: additional 25 beverages $250; additional service hour from $150; second barista from $200; custom menu and drink names $75; custom cups or stickers from $100; matcha, chai or hot chocolate from $75 each; outdoor setup from $75; specialty cold foam from $50; custom event-inspired beverage from $75; custom cart branding or signage quoted
 
 ## Pages
 - [about](https://visionarygrinderscoffee.com/about/)
@@ -55,6 +58,7 @@ Book: [Request a coffee pop-up quote](https://visionarygrinderscoffee.com/book/)
 - [industries — retail and grand openings](https://visionarygrinderscoffee.com/industries/retail-and-grand-openings/)
 - [industries — schools and universities](https://visionarygrinderscoffee.com/industries/schools-and-universities/)
 - [menu](https://visionarygrinderscoffee.com/menu/)
+- [pricing — packages and add-ons, from $495](https://visionarygrinderscoffee.com/pricing/)
 - [merch](https://visionarygrinderscoffee.com/merch/)
 - [service areas — cypress](https://visionarygrinderscoffee.com/service-areas/cypress/)
 - [service areas — downtown houston](https://visionarygrinderscoffee.com/service-areas/downtown-houston/)
