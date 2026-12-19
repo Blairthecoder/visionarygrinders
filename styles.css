@@ -378,3 +378,77 @@ a{color:inherit}
   .dark .price-table tr{border-bottom-color:var(--line)}
   .dark .price-table td::before{color:#cbbfb2}
 }
+
+/* ---------- Catering positioning (Dec 2026) ----------
+   Proof band, the planner-facing experience section, the combined
+   resources grid and the two-column booking layout. Tokens only. */
+.cta-band .section-head>.cta-row{grid-column:2;margin-top:.6em}
+
+/* Proof band: real, named events directly under the hero */
+.proof-band{background:var(--ink2);color:#fff;padding:var(--space-5) var(--gutter);display:flex;align-items:center;gap:var(--space-4) var(--space-7);border-top:1px solid var(--line)}
+.proof-label{margin:0;flex:none;font-size:var(--step--1);font-weight:400;color:#d6cbbd;text-transform:uppercase;letter-spacing:.08em}
+.proof-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:var(--space-4)}
+.proof-list li{display:flex;flex-direction:column;gap:2px;padding-left:var(--space-4);border-left:2px solid var(--orange);font-size:var(--step--1);line-height:1.3}
+.proof-list a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#fff}
+.proof-list a:hover b,.proof-list a:focus-visible b{color:var(--orange)}
+.proof-list b{font-size:1rem;transition:color .15s}
+.proof-list span{color:#d6cbbd}
+.proof-list .proof-stars{color:var(--orange);letter-spacing:.12em;font-size:1rem}
+
+/* Experience: what a corporate or brand planner gets */
+.experience{background:var(--paper)}
+.experience-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.experience-media{position:relative;align-self:stretch;min-height:520px}
+.experience-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;border-radius:var(--r)}
+.experience-media::after{content:"";position:absolute;left:-14px;bottom:-14px;width:46%;height:46%;border-left:4px solid var(--orange);border-bottom:4px solid var(--orange);pointer-events:none}
+.experience-copy h2{max-width:12em}
+.experience-copy>p{max-width:36em}
+.included{list-style:none;margin:var(--space-6) 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-6)}
+.included li{display:flex;flex-direction:column;gap:4px;padding:var(--space-4) 0;border-top:2px solid var(--ink)}
+.included b{font-size:var(--step-1);line-height:1.15}
+.included span{color:var(--muted);font-size:1rem;line-height:1.45}
+.experience-price{margin:0;font-size:1.05rem}
+.experience-price b{color:var(--orange-text);font-size:1.25em}
+
+/* Resources: service areas, industries and planning tips in one place */
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-7)}
+.resource-grid h3{font-size:var(--step-1);padding-bottom:var(--space-3);border-bottom:2px solid var(--ink);margin-bottom:var(--space-4)}
+.resource-grid p{font-size:1rem}
+.resource-list{list-style:none;margin:0;padding:0;columns:2;column-gap:var(--space-5)}
+.resource-grid>div:last-child .resource-list{columns:1}
+.resource-list li{break-inside:avoid;margin:0 0 var(--space-2)}
+.resource-list a{font-size:1rem;font-weight:400;text-decoration:underline;text-decoration-color:rgba(20,17,15,.3);text-underline-offset:3px}
+.resource-list a:hover{color:var(--orange-text);text-decoration-color:currentColor}
+
+/* Booking: form beside a sticky summary of what they are booking */
+.book-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,4fr);gap:clamp(32px,5vw,80px);align-items:start}
+.book-layout .form{max-width:none}
+.book-aside{position:sticky;top:96px;background:var(--ink2);color:#fff;border-radius:var(--r-lg);overflow:hidden}
+.book-aside img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%}
+.book-aside-body{padding:var(--space-6)}
+.book-aside h2{font-size:var(--step-2);margin-bottom:.6em}
+.book-aside .ticks li{border-bottom-color:var(--line);font-size:1rem}
+.book-aside blockquote{margin:var(--space-5) 0 0;padding-top:var(--space-5);border-top:1px solid var(--line);font-size:1rem}
+.book-aside blockquote p{margin:0 0 .4em;font-weight:700}
+.book-aside cite{font-style:normal;color:#d6cbbd;font-size:var(--step--1)}
+.book-aside .stars{color:var(--orange);letter-spacing:.12em}
+.book-aside a{color:#fff}
+.book-aside a:hover{color:var(--orange)}
+
+@media(max-width:1000px){
+  .proof-band{flex-direction:column;align-items:flex-start}
+  .proof-list{grid-template-columns:1fr 1fr;width:100%}
+  .resource-grid{grid-template-columns:1fr 1fr}
+  .resource-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:860px){
+  .experience-grid,.book-layout{grid-template-columns:1fr}
+  .experience-media{min-height:0;aspect-ratio:4/3;margin:0 14px 14px 14px}
+  .book-aside{position:static}
+  .cta-band .section-head>.cta-row{grid-column:1}
+}
+@media(max-width:600px){
+  .included{grid-template-columns:1fr}
+  .resource-grid{grid-template-columns:1fr}
+  .proof-list{grid-template-columns:1fr}
+}
