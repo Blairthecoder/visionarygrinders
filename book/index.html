@@ -64,7 +64,7 @@
       <label class="wide">Event Location (Venue or City) <span class="req" aria-hidden="true">*</span><input type="text" name="location" required autocomplete="address-level2" aria-describedby="hint-location"><span class="field-hint" id="hint-location">Venue name, or just the city if the venue is not booked.</span></label>
       <label class="wide">Event Type <span class="req" aria-hidden="true">*</span>
         <select name="event-type" id="event-type" required>
-          <option value="">Select one</option><option>Private celebration</option><option>Workplace event</option><option>Community gathering</option><option>Brand collaboration</option><option>Other</option>
+          <option value="">Select one</option><option>Corporate gathering</option><option>Brand activation</option><option>Private celebration</option><option>Community gathering</option><option>Other</option>
         </select>
       </label>
       <label class="wide">What Are You Looking For? <span class="req" aria-hidden="true">*</span><textarea name="details" rows="5" placeholder="Drinks you have in mind, timing, vibe, anything else we should know." required></textarea></label>
@@ -120,7 +120,7 @@
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script src="/site.js" defer></script>
 <script>
-(function(){try{var t=new URLSearchParams(location.search).get("type");var s=document.getElementById("event-type");if(t&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===t){s.selectedIndex=i;break;}}}}catch(e){}})();
+(function(){try{var t=new URLSearchParams(location.search).get("type");var legacy={"Workplace event":"Corporate gathering","Brand collaboration":"Brand activation"};if(legacy[t])t=legacy[t];var s=document.getElementById("event-type");if(t&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===t){s.selectedIndex=i;break;}}}}catch(e){}})();
 </script>
 </body>
 </html>
