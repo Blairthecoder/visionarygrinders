@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Option C, Night Bar | Visionary Grinders homepage design</title>
+<style>
+@font-face{font-family:"Hakter";src:url("/fonts/hakter-variable.woff2") format("woff2");font-weight:100 700;font-display:swap}
+/* Option C. Photo-led and after dark: the bar lit up in a dim room, with the slanted wordmark angle as the page's cut. */
+:root{--night:#0d0a08;--night-2:#18120e;--ember:#ff6a13;--glow:#ffc58a;--linen:#efe7d9;--dim:#b9ad9c;--line:#3a3028;--gutter:max(5vw,calc((100% - 1280px)/2));--cut:clamp(24px,4vw,56px);--f:"Hakter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:300 1.125rem/1.6 var(--f);color:var(--linen);background:var(--night)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.9em 1.6em;font:700 1rem/1.1 var(--f);background:var(--ember);color:var(--night);border:2px solid var(--ember);border-radius:2px;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:var(--linen);border-color:var(--linen)}
+.btn-line{background:transparent;color:var(--linen);border-color:rgba(239,231,217,.6)}
+.btn-line:hover{background:var(--linen);color:var(--night)}
+.btn-sm{min-height:44px;padding:.5em 1.1em;font-size:.95rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+.hdr{position:absolute;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gutter);background:linear-gradient(rgba(13,10,8,.85),transparent)}
+.brand{display:flex;min-height:44px;align-items:center;text-decoration:none}
+.wordmark{display:flex;flex-direction:column;gap:3px;font:700 1.3rem/.92 var(--f);text-transform:uppercase;transform:skewX(-7deg);transform-origin:left bottom}
+.wordmark span{text-decoration:underline;text-decoration-color:var(--ember);text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.hdr nav{display:flex;gap:22px;font-size:1rem;font-weight:400}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--glow)}
+@media(max-width:1040px){.hdr nav{display:none}}
+
+/* hero: photo fills the screen, copy sits low-left */
+.hero{position:relative;min-height:max(640px,min(100vh,900px));display:flex;align-items:flex-end;padding:140px var(--gutter) calc(var(--cut) + 56px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,8,.9) 0,rgba(13,10,8,.55) 48%,rgba(13,10,8,.1) 100%),linear-gradient(0deg,rgba(13,10,8,.75),transparent 45%)}
+.hero-in{position:relative;z-index:2;max-width:46rem}
+.hero h1{font-size:clamp(2.4rem,6.6vw,6.2rem);line-height:.92;text-transform:uppercase;margin-bottom:.4em;transform:skewX(-7deg);transform-origin:left bottom}
+/* The one moment of motion: each line of the headline rises into place once. */
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 span b{display:block;font-weight:700;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2) b{animation-delay:.14s}
+.hero h1 span:nth-child(3) b{animation-delay:.28s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.tagline{font-weight:700;font-size:clamp(1.1rem,1.8vw,1.4rem);color:var(--glow);margin-bottom:.6em}
+.lead{max-width:30em;font-size:clamp(1.08rem,1.4vw,1.24rem);line-height:1.5;color:#e4dccd;margin-bottom:1.8em}
+
+/* next pop-up band */
+.next{margin-top:calc(var(--cut)*-1 + 8px);position:relative;z-index:3;display:grid;grid-template-columns:auto 1fr auto;gap:18px 40px;align-items:center;padding:28px var(--gutter);background:var(--night-2);border-bottom:1px solid var(--line)}
+.date{font-weight:700;line-height:.9;text-align:center;padding-right:40px;border-right:1px solid var(--line)}
+.date b{display:block;font-size:3.6rem;color:var(--ember)}
+.date span{font-size:1.1rem;color:var(--dim);font-weight:400}
+.next h2{font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.1;margin-bottom:.3em}
+.next p{font-size:1rem;color:var(--dim);line-height:1.45}
+@media(max-width:860px){.next{grid-template-columns:1fr}.date{border:0;padding:0;text-align:left;display:flex;gap:12px;align-items:baseline}.date b{font-size:2.6rem}}
+
+.sec{padding:clamp(56px,9vw,120px) var(--gutter)}
+.sec h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;margin-bottom:.45em}
+.intro{max-width:40rem;margin-bottom:clamp(28px,4vw,52px)}
+.intro p{color:var(--dim)}
+
+/* event panels: four vertical photo slats, one opens on hover or focus */
+.slats{display:flex;gap:6px;height:clamp(420px,60vh,620px);margin:0;padding:0;list-style:none}
+.slats li{flex:1;min-width:0;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
+.slats li:hover,.slats li:focus-within{flex:2.6}
+.slats a{position:relative;display:flex;align-items:flex-end;height:100%;padding:24px;text-decoration:none;overflow:hidden;background:var(--night-2)}
+.slats img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9);transition:filter .4s,transform .6s}
+.slats li:hover img,.slats li:focus-within img{filter:brightness(.85);transform:scale(1.04)}
+.slats a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,10,8,.88),transparent 60%)}
+.slats div{position:relative;z-index:2;min-width:15rem}
+.slats h3{font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.05;margin-bottom:.3em}
+.slats p{font-size:1rem;line-height:1.4;color:#e4dccd;max-width:19em}
+.slats a:focus-visible{outline-offset:-4px}
+@media(max-width:860px){.slats{flex-direction:column;height:auto}.slats li,.slats li:hover,.slats li:focus-within{flex:none}.slats a{min-height:190px}}
+
+/* drinks: one stacked list over a photo */
+.drinks{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,6vw,96px);align-items:center;background:var(--night-2);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding-top:calc(clamp(56px,9vw,120px) + var(--cut));padding-bottom:calc(clamp(56px,9vw,120px) + var(--cut))}
+.drinks img{width:100%;max-height:640px;aspect-ratio:4/5;object-fit:cover}
+.drinks ul{list-style:none;margin:0;padding:0}
+.drinks li{padding:22px 0;border-top:1px solid var(--line)}
+.drinks li:last-child{border-bottom:1px solid var(--line)}
+.drinks h3{font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1;margin-bottom:.3em}
+.drinks p{color:var(--dim);font-size:1.02rem}
+.drinks li a{display:inline-block;margin-top:.5em;font-weight:700;color:var(--glow)}
+.drinks .intro a{color:var(--glow)}
+@media(max-width:860px){.drinks{grid-template-columns:1fr}.drinks img{max-height:420px}}
+
+/* review */
+.review{text-align:left;display:grid;grid-template-columns:1.5fr .5fr;gap:clamp(24px,6vw,96px);align-items:center}
+.review blockquote{margin:0 0 .7em;font-weight:700;font-size:clamp(1.6rem,3.4vw,3rem);line-height:1.08;text-wrap:balance}
+.review figcaption{color:var(--dim);font-weight:400;margin-bottom:1.5em}
+.stars{color:var(--ember);letter-spacing:.1em;font-size:1.3rem;margin-bottom:.6em}
+.review img{width:100%;aspect-ratio:3/4;object-fit:cover}
+@media(max-width:860px){.review{grid-template-columns:1fr}.review img{max-width:300px}}
+
+/* about, photo-wide */
+.about{position:relative;min-height:560px;display:flex;align-items:center;padding:clamp(56px,9vw,120px) var(--gutter);overflow:hidden}
+.about>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.5)}
+.about div{position:relative;max-width:34rem}
+.about p{margin-bottom:1.5em;color:#e4dccd}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,48px);counter-reset:s}
+.steps li{counter-increment:s;padding:24px 0 0;border-top:3px solid var(--ember)}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:400;color:var(--glow);margin-bottom:.4em}
+.steps b{display:block;font-size:1.4rem;margin-bottom:.3em}
+.steps span{color:var(--dim)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.areas{list-style:none;margin:0 0 1.2em;padding:0;columns:3;column-gap:32px;font-size:1.12rem}
+.areas li{margin-bottom:.4em}
+.areas a{text-decoration-color:var(--ember);text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:700px){.areas{columns:2}}
+.more a{color:var(--glow)}
+
+.cta{background:var(--ember);color:var(--night);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);padding-top:calc(clamp(56px,9vw,120px) + var(--cut))}
+.cta h2{font-size:clamp(2.2rem,5.6vw,5rem);line-height:.96;max-width:11em;text-transform:uppercase;transform:skewX(-7deg);transform-origin:left bottom}
+.cta p{max-width:34em;font-weight:400;margin-bottom:1.5em}
+.cta .btn{background:var(--night);border-color:var(--night);color:var(--linen)}.cta .btn:hover{background:var(--linen);color:var(--night)}
+.foot{background:var(--night);color:var(--dim);padding:34px var(--gutter);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:1rem}
+.foot a{color:var(--linen)}
+@media(prefers-reduced-motion:reduce){.hero h1 span b{animation:none}*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="hdr">
+  <a class="brand" href="/" aria-label="Visionary Grinders Home"><span class="wordmark" aria-hidden="true"><span>Visionary</span><span>Grinders</span></span></a>
+  <nav aria-label="Main"><a href="/menu/">Menu</a><a href="/pricing/">Pricing</a><a href="/events/">Events</a><a href="/service-areas/">Service Areas</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/merch/">Merch</a><a href="/faq/">FAQ</a></nav>
+  <a class="btn btn-sm" href="/book/">Book Us</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <img src="/images/lifestyle-market-bar.jpg" alt="Jasmine Rhodes talking with guests at the Visionary Grinders coffee bar during an evening Houston event" width="1200" height="900" fetchpriority="high">
+  <div class="hero-in">
+    <h1><span><b>Houston Coffee</b></span><span><b>Pop-Up &amp; Mobile</b></span><span><b>Coffee Bar</b></span></h1>
+    <p class="tagline">Good Coffee. Real Conversation. Forward Momentum.</p>
+    <p class="lead">Visionary Grinders is a Houston specialty coffee pop-up. We bring lattes, espresso drinks and cold brew to your celebration, workplace or community event, served with a real welcome.</p>
+    <div class="cta-row"><a class="btn" href="/book/">Book a Pop-Up</a><a class="btn btn-line" href="/events/">Explore Events</a></div>
+  </div>
+</section>
+
+<section class="next" aria-labelledby="np">
+  <div class="date"><b>18</b><span>Dec</span></div>
+  <div><h2 id="np">Find us at Spirit &amp; Life &rsquo;26: By God&rsquo;s Mercy</h2><p>Friday, doors 4:55 PM, show 5 PM. 9PM Music Venue, 9371 Richmond Ave, Houston. The coffee bar is open all night. Free parking.</p></div>
+  <div class="cta-row"><a class="btn" href="/events/spirit-and-life-2026/">See Event Details</a><a class="btn btn-line" href="https://www.eventbrite.com/e/the-spirit-life-experience-by-gods-mercy-tickets-1992733513582" rel="noopener">Get Tickets</a></div>
+</section>
+
+<section class="sec">
+  <div class="intro">
+    <h2>Specialty Coffee That Makes the Event</h2>
+    <p>The drinks matter. So does being greeted, having a conversation, and leaving feeling like someone cared about your experience. Visionary Grinders is built around that: a coffee pop-up for Houston events where hospitality comes first.</p>
+  </div>
+  <ul class="slats">
+    <li><a href="/events/private-celebrations/"><img src="/images/event-celebrations.jpg" alt="Two friends sharing coffee at a celebration" width="612" height="290" loading="lazy"><div><h3>Private Celebrations</h3><p>Birthdays, showers, engagement parties and milestones.</p></div></a></li>
+    <li><a href="/events/workplace-events/"><img src="/images/event-workplace.jpg" alt="Team members chatting over coffee during a workplace event" width="612" height="408" loading="lazy" style="object-position:55% center"><div><h3>Workplace Events</h3><p>Team mornings, client days and appreciation events.</p></div></a></li>
+    <li><a href="/events/community-gatherings/"><img src="/images/event-community.jpg" alt="Neighbors enjoying coffee at a Houston community market" width="612" height="408" loading="lazy" style="object-position:60% center"><div><h3>Community Gatherings</h3><p>Markets, fundraisers, church and school events.</p></div></a></li>
+    <li><a href="/events/brand-collaborations/"><img src="/images/event-brand.jpg" alt="Guests mingling at a brand coffee activation" width="612" height="408" loading="lazy"><div><h3>Brand Collaborations</h3><p>Launches, retail pop-ups and partner activations.</p></div></a></li>
+  </ul>
+</section>
+
+<section class="sec drinks">
+  <img src="/images/lifestyle-market-handoff.jpg" alt="Jasmine holding out a Visionary Grinders iced latte at an evening pop-up" width="1200" height="1600" loading="lazy">
+  <div>
+    <div class="intro" style="margin-bottom:24px"><h2>Lattes, Espresso Drinks and Cold Brew</h2><p>Made to order at your event, hot or iced. See the <a href="/menu/">full menu</a> for signature flavors and what to expect.</p></div>
+    <ul>
+      <li><h3>Specialty Lattes</h3><p>Signature flavors including honey vanilla and brown sugar, hot or iced.</p><a href="/menu/#lattes">See Our Specialty Lattes</a></li>
+      <li><h3>Espresso Drinks</h3><p>Classic espresso-bar favorites pulled fresh at your event.</p><a href="/menu/#espresso">See Our Espresso Drinks</a></li>
+      <li><h3>Cold Brew</h3><p>Smooth, slow-steeped and ready for a crowd.</p><a href="/menu/#cold-brew">See Our Cold Brew</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec review">
+  <figure style="margin:0">
+    <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <blockquote><p>&ldquo;Visionary Grinders was one of the highlights of our baby shower! Our guests absolutely loved the coffee, and the service was excellent from start to finish.&rdquo;</p></blockquote>
+    <figcaption>Blair and Kristian Henderson, Baby Shower Clients</figcaption>
+    <a class="btn" href="/book/">Book a Pop-Up</a>
+  </figure>
+  <img src="/images/baby-shower-review.jpg" alt="Baby shower hosts and guests smiling with a Visionary Grinders team member in front of a green and cream balloon arch" width="900" height="1200" loading="lazy">
+</section>
+
+<section class="about">
+  <img src="/images/lifestyle-market-jasmine.jpg" alt="" width="1200" height="1600" loading="lazy">
+  <div>
+    <h2>Coffee, Hospitality and Conversation</h2>
+    <p>Visionary Grinders was started by Jasmine Rhodes, a Houston sports performance coach who spends her days helping people grow and believe in what&rsquo;s possible. The coffee bar is another way to do that: create a space to pause, connect and leave encouraged.</p>
+    <a class="btn btn-line" href="/about/">Read Our Story</a>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="intro"><h2>Three Simple Steps to a Coffee Pop-Up</h2></div>
+  <ol class="steps">
+    <li><b>Send Your Details.</b><span>Share your date, guest count, location and event type through the <a href="/book/">inquiry form</a>.</span></li>
+    <li><b>Talk It Through.</b><span>We follow up to discuss your event and what we can serve.</span></li>
+    <li><b>Enjoy the Coffee.</b><span>We show up, set up and serve your guests.</span></li>
+  </ol>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="intro"><h2>Coffee Pop-Ups Across the Houston Area</h2></div>
+  <ul class="areas"><li><a href="/service-areas/downtown-houston/">Downtown Houston</a></li><li><a href="/service-areas/galleria-uptown/">Galleria and Uptown</a></li><li><a href="/service-areas/katy/">Katy</a></li><li><a href="/service-areas/sugar-land/">Sugar Land</a></li><li><a href="/service-areas/the-woodlands/">The Woodlands</a></li><li><a href="/service-areas/pearland/">Pearland</a></li><li><a href="/service-areas/cypress/">Cypress</a></li><li><a href="/service-areas/spring/">Spring</a></li><li><a href="/service-areas/missouri-city/">Missouri City</a></li><li><a href="/service-areas/humble/">Humble</a></li></ul>
+  <p class="more"><a href="/service-areas/">See all service areas</a></p>
+</section>
+
+<section class="sec cta">
+  <h2>Ready to Book Your Coffee Pop-Up?</h2>
+  <p>Tell us your date, guest count and location. We&rsquo;ll follow up to talk through your event and what we can serve.</p>
+  <a class="btn" href="/book/">Book a Pop-Up</a>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Visionary Grinders. Coffee with purpose. Serving Houston, TX.</span><a href="mailto:hello@visionarygrinderscoffee.com">hello@visionarygrinderscoffee.com</a></footer>
+</body>
+</html>
