@@ -41,6 +41,7 @@
 <main id="main">
 <section class="page-hero" style="--hero:url(/images/vg-cup.jpg);--pos:50% 58%"><div class="page-hero-in"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Book</span></nav><h1>Book Your Houston Coffee Experience</h1><p class="lead">Tell us about your event. Share a few details and we'll follow up to talk through your event and what we can serve.</p></div></section>
 <section class="section">
+<div class="book-layout">
   <form name="event-inquiry" method="POST" action="/thanks.html" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" class="form">
     <input type="hidden" name="form-name" value="event-inquiry">
     <p class="hp" aria-hidden="true" inert><label>Don't fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -63,7 +64,7 @@
       <label class="wide">Event Location (Venue or City) <span class="req" aria-hidden="true">*</span><input type="text" name="location" required autocomplete="address-level2" aria-describedby="hint-location"><span class="field-hint" id="hint-location">Venue name, or just the city if the venue is not booked.</span></label>
       <label class="wide">Event Type <span class="req" aria-hidden="true">*</span>
         <select name="event-type" id="event-type" required>
-          <option value="">Select one</option><option>Private celebration</option><option>Workplace event</option><option>Community gathering</option><option>Brand collaboration</option><option>Other</option>
+          <option value="">Select one</option><option>Corporate gathering</option><option>Brand activation</option><option>Private celebration</option><option>Community gathering</option><option>Other</option>
         </select>
       </label>
       <label class="wide">What Are You Looking For? <span class="req" aria-hidden="true">*</span><textarea name="details" rows="5" placeholder="Drinks you have in mind, timing, vibe, anything else we should know." required></textarea></label>
@@ -73,6 +74,25 @@
     <p class="form-assure"><strong>Expect a reply within 1 business day.</strong> We use your details only to respond to your inquiry and never sell or share them.</p>
     <button class="btn" type="submit">Send Inquiry</button>
   </form>
+  <aside class="book-aside" aria-labelledby="book-aside-title">
+    <img src="/images/jasmine-serving-sm.jpg" srcset="/images/jasmine-serving-sm.jpg 700w, /images/jasmine-serving.jpg 1200w" sizes="(max-width:860px) 90vw, 34vw" alt="Jasmine Rhodes smiling as she hands over a Visionary Grinders iced latte" width="1200" height="1500" loading="lazy">
+    <div class="book-aside-body">
+      <h2 id="book-aside-title">What You&rsquo;re Booking</h2>
+      <ul class="ticks">
+        <li>Professional baristas pouring made-to-order drinks, hot or iced</li>
+        <li>Specialty lattes, espresso classics and cold brew</li>
+        <li>Branded cups and service supplies</li>
+        <li>Setup and cleanup included</li>
+      </ul>
+      <p>Packages from $495. See <a href="/pricing/">packages and pricing</a>, or ask about a fully branded experience.</p>
+      <blockquote>
+        <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;Visionary Grinders was one of the highlights of our baby shower!&rdquo;</p>
+        <cite>Blair and Kristian Henderson, Baby Shower Clients</cite>
+      </blockquote>
+    </div>
+  </aside>
+</div>
 </section>
 <section class="section"><div class="section-head"><h2>What Happens Next</h2></div><ol class="ticks" style="list-style:none"><li><b>1. You send the details.</b> Date, guest count, location, event type and what you have in mind.</li><li><b>2. We follow up.</b> We talk through your event, the setup and what we can serve.</li><li><b>3. We confirm.</b> Once the plan fits, we lock in your date.</li></ol></section>
 <section class="section cream"><div class="section-head"><h2>Booking Questions</h2></div><div class="faq"><details><summary>What Should I Include in My Inquiry?</summary><p>Your event date, start time, desired service duration, estimated guest count, venue or city, event type and any drinks or timing you have in mind. The form asks for exactly that.</p></details><details><summary>How Far in Advance Should I Book?</summary><p>Send your inquiry as soon as you have a date. Popular dates, including graduation season and holidays, fill sooner.</p></details><details><summary>What Does a Coffee Pop-Up Cost?</summary><p>Pricing depends on guest count, event length, menu, location and setup. We quote each event after we have your details. See <a href="/blog/coffee-pop-up-cost-houston/">what affects the cost of a coffee pop-up</a>.</p></details><details><summary>Where Do You Serve?</summary><p>Houston, Katy, Sugar Land, The Woodlands, Pearland, Cypress, Spring, Missouri City and Humble. If you are nearby but not listed, send your location.</p></details></div></section>
@@ -100,7 +120,7 @@
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 <script src="/site.js" defer></script>
 <script>
-(function(){try{var t=new URLSearchParams(location.search).get("type");var s=document.getElementById("event-type");if(t&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===t){s.selectedIndex=i;break;}}}}catch(e){}})();
+(function(){try{var t=new URLSearchParams(location.search).get("type");var legacy={"Workplace event":"Corporate gathering","Brand collaboration":"Brand activation"};if(legacy[t])t=legacy[t];var s=document.getElementById("event-type");if(t&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===t){s.selectedIndex=i;break;}}}}catch(e){}})();
 </script>
 </body>
 </html>
